@@ -18,6 +18,10 @@ export interface Level {
   readonly objective: Cell;
   readonly exit: Cell;
   readonly routes: readonly GuardRoute[];
+  /** Projection anchors supplied by levels that enable the decoy planner. */
+  readonly projectionMarkers?: readonly Cell[];
+  /** The cushion that must be reached during the three-round preview. */
+  readonly designatedMat?: Cell;
 }
 
 export type Stance = "crouch" | "walk" | "dash";
@@ -27,6 +31,10 @@ export type GuardMode = "patrol" | "investigate" | "search" | "return";
 export interface Clue {
   readonly cell: Cell;
   readonly source: "sight" | "sound";
+  /** Which observable generated the clue. Older readings default to the player. */
+  readonly actor?: "player" | "projection";
+  /** Set when contact with the projection exposes it and redirects the guard. */
+  readonly urgentRealTrail?: boolean;
 }
 
 export interface Footstep {

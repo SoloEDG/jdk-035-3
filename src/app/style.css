@@ -106,6 +106,19 @@ h2 { font-size: 14px; font-weight: 650; }
 .log-section time { color: var(--muted); }
 .outcome { padding: 9px 11px; margin-top: 12px; border: 1px solid currentColor; color: var(--cyan); font-size: 14px; }
 .outcome.caught { color: var(--warn); }
+.preview-banner { margin-bottom: 10px; padding: 9px 12px; border: 1px solid #5d8f83; background: #20332f; color: var(--cyan); font-size: 12px; }
+.map-frame.interactive .tile.map-clickable { cursor: crosshair; }
+.tile.legal-target::after { content: ""; position: absolute; inset: 18%; border: 1px dashed var(--cyan); border-radius: 50%; background: #a6e8d922; z-index: 1; animation: target-pulse 1.4s ease-in-out infinite; }
+.tile.designated-mat { outline: 2px solid var(--lime); outline-offset: -3px; z-index: 1; }
+.mat-label { position: absolute; left: 50%; bottom: 1px; transform: translateX(-50%); color: var(--lime); font-size: 8px; line-height: 1; white-space: nowrap; text-shadow: 0 1px 2px #000; z-index: 3; pointer-events: none; }
+.projection-anchor-icon { width: 72%; height: 72%; color: #c7a6ff; opacity: .72; }
+.anchor-label { position: absolute; top: 1px; right: 2px; color: #d8c4ff; font-size: 9px; font-weight: 700; z-index: 3; text-shadow: 0 1px 2px #000; }
+.route-dot { position: absolute; top: 2px; left: 2px; width: 15px; height: 15px; display: grid; place-items: center; border-radius: 50%; background: var(--cyan); color: #10201d; font-size: 9px; font-weight: 800; z-index: 4; }
+.unit.projection { background: repeating-linear-gradient(135deg,#c7a6ff 0 3px,#8067b8 3px 6px); border: 1px dashed #efe6ff; color: #1d1430; opacity: .82; border-radius: 4px; z-index: 2; }
+.unit.projection.exposed { filter: grayscale(1); opacity: .45; }
+.unit.projection .indicator { color: #e6d8ff; }
+@keyframes target-pulse { 0%,100% { opacity: .55; transform: scale(.92); } 50% { opacity: 1; transform: scale(1.04); } }
+@media (prefers-reduced-motion: reduce) { .tile.legal-target::after { animation: none; } }
 @media (max-width: 920px) {
   .masthead-inner, .workspace { padding-inline: 20px; }
   .workspace-columns { gap: 13px; grid-template-columns: minmax(0, 1fr) minmax(204px, .48fr); }
